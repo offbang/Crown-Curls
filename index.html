@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crown & Curls | Premium Braiding Salon Mbarara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Adjusted color palette to match the stunning Rose Gold in the logo */
+            --rose-gold: #C59B87;
+            --rose-gold-light: #E2C4B7;
+            --dark-bg: #121212;
+            --card-bg: #1A1A1A;
+            --text-light: #F9F6F4;
+            --text-muted: #A8A09C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Navigation / Brand Header Bar */
+        nav {
+            background-color: rgba(18, 18, 18, 0.95);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #2A2421;
+        }
+
+        .logo-img {
+            height: 90px; /* Highlights the gorgeous logo */
+            width: auto;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(18,18,18,1)), url('https://images.unsplash.com/photo-1605497746444-ac9da5848af7?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--rose-gold-light);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--rose-gold);
+            color: var(--dark-bg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(197, 155, 135, 0.4);
+            background-color: var(--rose-gold-light);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--dark-bg);
+        }
+
+        /* Style Gallery Section */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--rose-gold-light);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #2A2421;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-info h3 {
+            color: var(--rose-gold);
+            margin-bottom: 5px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+        }
+
+        .card-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Booking Section */
+        .booking-box {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid var(--rose-gold);
+            max-width: 700px;
+            margin: 40px auto 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0B0A09;
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 80px;
+            border-top: 1px solid #2A2421;
+        }
+
+        .footer-info {
+            margin-bottom: 25px;
+            color: var(--text-muted);
+        }
+
+        .footer-socials a {
+            color: var(--rose-gold-light);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-socials a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .section { padding: 50px 20px; }
+            .logo-img { height: 70px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar featuring the Logo -->
+    <nav>
+        <!-- Replace 'Gemini_Generated_Image_omk76uomk76uomk7.png' with your local logo filename when uploading to server -->
+        <img src="Gemini_Generated_Image_omk76uomk76uomk7.png" alt="Crown & Curls Logo" class="logo-img">
+    </nav>
+
+    <!-- Hero Header -->
+    <header>
+        <h1>Crown & Curls</h1>
+        <p>Premium African Hair Braiding for Kings & Queens. Expert protective styling, crisp lines, and flawless execution in Mbarara.</p>
+        <div class="cta-buttons">
+            <a href="#book" class="btn btn-primary">Book via WhatsApp</a>
+            <a href="#gallery" class="btn btn-secondary">Explore Styles</a>
+        </div>
+    </header>
+
+    <!-- Gallery Section -->
+    <section class="section" id="gallery">
+        <h2 class="section-title">Signature Braiding Showcase</h2>
+        <p class="section-subtitle">Intricate, clean-cut protective styling curated for both female and male textures.</p>
+        
+        <div class="gallery-grid">
+            <!-- Style 1 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15?auto=format&fit=crop&q=80&w=600" alt="Classic Box Braids">
+                <div class="card-info">
+                    <h3>Flawless Box Braids</h3>
+                    <p>Perfect parting matrix with lightweight, polished protective styling.</p>
+                </div>
+            </div>
+            <!-- Style 2 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1605497746444-ac9da5848af7?auto=format&fit=crop&q=80&w=600" alt="Geometric Cornrows Men">
+                <div class="card-info">
+                    <h3>Men's Clean Cornrows</h3>
+                    <p>Sharp geometric line-work matched with high-definition execution.</p>
+                </div>
+            </div>
+            <!-- Style 3 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1595959183075-c1d945103580?auto=format&fit=crop&q=80&w=600" alt="Knotless Braids">
+                <div class="card-info">
+                    <h3>Premium Knotless Braids</h3>
+                    <p>Natural fluid movement and seamless root blending for ultimate scalp comfort.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Channels Section -->
+    <section class="section" id="book" style="background-color: #171514; max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Secure Your Appointment</h2>
+            <p class="section-subtitle">Tap below to message us directly on WhatsApp Business or SMS to secure your session.</p>
+            
+            <div class="booking-box">
+                <p style="margin-bottom: 25px; font-size: 1.1rem; color: var(--text-light);">Select your preferred contact option:</p>
+                <div class="cta-buttons">
+                    <!-- Configured with the correct Ugandan country code profile for WhatsApp format -->
+                    <a href="https://wa.me/256707572054?text=Hello%20Crown%20%26%20Curls!%20I'd%20like%20to%20book%20a%20braiding%20appointment." target="_blank" class="btn btn-primary" style="background-color: #25D366; color: white; border: none;">
+                        💬 Order via WhatsApp Business
+                    </a>
+                    
+                    <a href="sms:+256707572054?body=Hello%20Crown%20%26%20Curls,%20I%20would%20like%20to%20request%20a%20braid%20session." class="btn btn-secondary">
+                        📱 Direct SMS / Text
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer>
+        <div class="footer-info">
+            <p style="font-weight: 600; color: var(--rose-gold-light); margin-bottom: 8px; font-family: 'Playfair Display', serif; font-size: 1.4rem;">Crown & Curls Salon</p>
+            <p style="margin-bottom: 4px;">📍 Mbarara, Uganda</p>
+            <p>📞 Contact: +256 707 572054</p>
+        </div>
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/its_akaza5" target="_blank">📸 Instagram: @its_akaza5</a>
+        </div>
+        <p style="font-size: 0.8rem; color: #555; margin-top: 35px;">&copy; 2026 Crown & Curls Salon & Spa. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
