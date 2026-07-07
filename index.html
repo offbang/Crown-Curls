@@ -10,7 +10,6 @@
     
     <style>
         :root {
-            /* Adjusted color palette to match the stunning Rose Gold in the logo */
             --rose-gold: #C59B87;
             --rose-gold-light: #E2C4B7;
             --dark-bg: #121212;
@@ -30,282 +29,398 @@
             background-color: var(--dark-bg);
             color: var(--text-light);
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        /* Navigation / Brand Header Bar */
+        /* Fixed Navigation Header */
         nav {
-            background-color: rgba(18, 18, 18, 0.95);
-            padding: 15px 20px;
+            background-color: rgba(18, 18, 18, 0.98);
+            padding: 10px 20px;
             display: flex;
-            justify-content: center;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 1000;
             border-bottom: 1px solid #2A2421;
+            height: 75px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--rose-gold-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none; /* Dynamic visibility */
+            align-items: center;
+            margin-right: 15px;
+        }
+
+        .logo-container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
         }
 
         .logo-img {
-            height: 90px; /* Highlights the gorgeous logo */
+            height: 60px;
             width: auto;
+            cursor: pointer;
         }
 
-        /* Hero Section */
-        header {
-            background: linear-gradient(rgba(0,0,0,0.75), rgba(18,18,18,1)), url('https://images.unsplash.com/photo-1605497746444-ac9da5848af7?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
-            height: 70vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-        }
-
-        h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            color: var(--rose-gold-light);
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-
-        header p {
-            font-size: 1.1rem;
-            max-width: 600px;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn {
-            padding: 12px 32px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
-        }
-
-        .btn-primary {
-            background-color: var(--rose-gold);
-            color: var(--dark-bg);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(197, 155, 135, 0.4);
-            background-color: var(--rose-gold-light);
-        }
-
-        .btn-secondary {
-            border: 2px solid var(--text-light);
-            color: var(--text-light);
-        }
-
-        .btn-secondary:hover {
-            background-color: var(--text-light);
-            color: var(--dark-bg);
-        }
-
-        /* Style Gallery Section */
-        .section {
-            padding: 80px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            text-align: center;
-            color: var(--rose-gold-light);
-            margin-bottom: 15px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 50px;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 15px;
-            overflow: hidden;
-            border: 1px solid #2A2421;
-            transition: transform 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card img {
+        /* Top Hero Profile Section */
+        .hero-banner {
             width: 100%;
-            height: 360px;
-            object-fit: cover;
+            height: 45vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(18,18,18,1)), url('https://images.unsplash.com/photo-1605497746444-ac9da5848af7?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        /* View Mechanics */
+        .view-panel {
+            display: none;
+            padding: 25px 20px 80px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .view-panel.active {
             display: block;
         }
 
-        .card-info {
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Text Styles */
+        .tagline {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--rose-gold);
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            text-align: center;
+            color: var(--text-light);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        /* Quick Action Interface */
+        .action-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #3A3430;
+            color: var(--text-light);
+        }
+
+        /* Category Item Cards */
+        .section-header {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--rose-gold-light);
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid #2A2421;
+            cursor: pointer;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-card-body {
             padding: 20px;
         }
 
-        .card-info h3 {
-            color: var(--rose-gold);
-            margin-bottom: 5px;
+        .service-card-title {
             font-family: 'Playfair Display', serif;
             font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
         }
 
-        .card-info p {
+        .explore-link {
+            color: var(--rose-gold);
             font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        /* Service Checklist Matrix */
+        .check-list {
+            list-style: none;
+            margin-bottom: 35px;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
             color: var(--text-muted);
+            font-size: 0.95rem;
         }
 
-        /* Booking Section */
-        .booking-box {
-            background-color: var(--card-bg);
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
-            border: 1px solid var(--rose-gold);
-            max-width: 700px;
-            margin: 40px auto 0 auto;
+        .check-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 5px;
+            color: var(--rose-gold);
+            font-weight: bold;
         }
 
-        /* Footer */
+        /* Transparent Pricing Tables */
+        .price-table-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--rose-gold-light);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #2A2421;
+            font-size: 0.95rem;
+        }
+
+        .price-row .item-name {
+            color: var(--text-light);
+        }
+
+        .price-row .item-cost {
+            font-weight: 600;
+            color: var(--rose-gold);
+        }
+
+        /* Bottom Fixed Brand Tray */
         footer {
             background-color: #0B0A09;
-            padding: 50px 20px;
+            padding: 30px 20px;
             text-align: center;
-            margin-top: 80px;
             border-top: 1px solid #2A2421;
-        }
-
-        .footer-info {
-            margin-bottom: 25px;
-            color: var(--text-muted);
         }
 
         .footer-socials a {
             color: var(--rose-gold-light);
             text-decoration: none;
-            font-weight: 600;
-        }
-
-        .footer-socials a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 2.2rem; }
-            .section { padding: 50px 20px; }
-            .logo-img { height: 70px; }
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
 
-    <!-- Top Navigation Bar featuring the Logo -->
+    <!-- Header Navigation Panel -->
     <nav>
-        <!-- Replace 'Gemini_Generated_Image_omk76uomk76uomk7.png' with your local logo filename when uploading to server -->
-        <img src="Gemini_Generated_Image_omk76uomk76uomk7.png" alt="Crown & Curls Logo" class="logo-img">
+        <button class="back-btn" id="backBtn" onclick="navigateTo('main')">←</button>
+        <div class="logo-container">
+            <img src="transparent.png" alt="Crown & Curls Logo" class="logo-img" onclick="navigateTo('main')">
+        </div>
     </nav>
 
-    <!-- Hero Header -->
-    <header>
-        <h1>Crown & Curls</h1>
-        <p>Premium African Hair Braiding for Kings & Queens. Expert protective styling, crisp lines, and flawless execution in Mbarara.</p>
-        <div class="cta-buttons">
-            <a href="#book" class="btn btn-primary">Book via WhatsApp</a>
-            <a href="#gallery" class="btn btn-secondary">Explore Styles</a>
-        </div>
-    </header>
+    <!-- Unified Display Banner -->
+    <div class="hero-banner"></div>
 
-    <!-- Gallery Section -->
-    <section class="section" id="gallery">
-        <h2 class="section-title">Signature Braiding Showcase</h2>
-        <p class="section-subtitle">Intricate, clean-cut protective styling curated for both female and male textures.</p>
+    <!-- MAIN DASHBOARD PANEL -->
+    <div id="main-view" class="view-panel active">
+        <p class="tagline">Premium Hair Services</p>
+        <h1 class="main-title">Quality Care.<br>Trusted Service.</h1>
+        <p class="description">Experience meticulous protective styling for your hair. From beautiful custom braids to premium protective hair solutions down in Mbarara.</p>
+
+        <div class="action-container">
+            <a href="https://wa.me/256707572054?text=Hello%20Crown%20%26%20Curls!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" class="btn btn-whatsapp">
+                💬 Book on WhatsApp
+            </a>
+            <button class="btn btn-outline" onclick="document.getElementById('services-hook').scrollIntoView({behavior: 'smooth'})">
+                View Services
+            </button>
+        </div>
+
+        <h2 class="section-header" id="services-hook">Our Services</h2>
+
+        <!-- Service Segment 1 -->
+        <div class="service-card" onclick="navigateTo('braids')">
+            <img src="https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15?auto=format&fit=crop&q=80&w=600" alt="Braiding Excellence">
+            <div class="service-card-body">
+                <h3 class="service-card-title">Braiding Excellence</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Knotless, clean cornrows, box braids, and classic styles for females and males.</p>
+                <div class="explore-link">Explore Braiding →</div>
+            </div>
+        </div>
+
+        <!-- Service Segment 2 -->
+        <div class="service-card" onclick="navigateTo('treatments')">
+            <img src="https://images.unsplash.com/photo-1595959183075-c1d945103580?auto=format&fit=crop&q=80&w=600" alt="Scalp Therapy & Hair Treatment">
+            <div class="service-card-body">
+                <h3 class="service-card-title">Scalp & Hair Treatment</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Deep washes, locks maintenance, oil therapy, and essential natural hair health care.</p>
+                <div class="explore-link">Explore Care Services →</div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SUB VIEW: BRAIDING EXCELLENCE -->
+    <div id="braids-view" class="view-panel">
+        <p class="tagline">Protective Braiding</p>
+        <h1 class="main-title" style="text-align: left; font-size: 2rem;">Braiding Excellence</h1>
+        <p class="description" style="text-align: left; margin-bottom: 25px;">Savor high-definition layouts customized cleanly to your preferences. Crisp edges and flawless execution.</p>
+
+        <ul class="check-list">
+            <li>Knotless & Box Braids variations</li>
+            <li>Custom Men's Geometric Cornrows</li>
+            <li>Conrow paths & Feed-in combinations</li>
+            <li>Pain-free root setups & high scalp comfort</li>
+        </ul>
+
+        <div class="action-container" style="margin-bottom: 45px;">
+            <a href="https://wa.me/256707572054?text=Hello!%20I'm%20interested%20in%20booking%20a%20Braid%20Session." target="_blank" class="btn btn-whatsapp">
+                Schedule a Braid Session
+            </a>
+        </div>
+
+        <h3 class="price-table-title">Braiding Price List</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">*Prices vary slightly with thickness and preferred lengths.</p>
         
-        <div class="gallery-grid">
-            <!-- Style 1 -->
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15?auto=format&fit=crop&q=80&w=600" alt="Classic Box Braids">
-                <div class="card-info">
-                    <h3>Flawless Box Braids</h3>
-                    <p>Perfect parting matrix with lightweight, polished protective styling.</p>
-                </div>
-            </div>
-            <!-- Style 2 -->
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1605497746444-ac9da5848af7?auto=format&fit=crop&q=80&w=600" alt="Geometric Cornrows Men">
-                <div class="card-info">
-                    <h3>Men's Clean Cornrows</h3>
-                    <p>Sharp geometric line-work matched with high-definition execution.</p>
-                </div>
-            </div>
-            <!-- Style 3 -->
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1595959183075-c1d945103580?auto=format&fit=crop&q=80&w=600" alt="Knotless Braids">
-                <div class="card-info">
-                    <h3>Premium Knotless Braids</h3>
-                    <p>Natural fluid movement and seamless root blending for ultimate scalp comfort.</p>
-                </div>
-            </div>
+        <div class="price-row">
+            <span class="item-name">Men's Cornrows / Lines</span>
+            <span class="item-cost">40,000 UGX</span>
         </div>
-    </section>
-
-    <!-- Booking Channels Section -->
-    <section class="section" id="book" style="background-color: #171514; max-width: 100%;">
-        <div style="max-width: 1200px; margin: 0 auto;">
-            <h2 class="section-title">Secure Your Appointment</h2>
-            <p class="section-subtitle">Tap below to message us directly on WhatsApp Business or SMS to secure your session.</p>
-            
-            <div class="booking-box">
-                <p style="margin-bottom: 25px; font-size: 1.1rem; color: var(--text-light);">Select your preferred contact option:</p>
-                <div class="cta-buttons">
-                    <!-- Configured with the correct Ugandan country code profile for WhatsApp format -->
-                    <a href="https://wa.me/256707572054?text=Hello%20Crown%20%26%20Curls!%20I'd%20like%20to%20book%20a%20braiding%20appointment." target="_blank" class="btn btn-primary" style="background-color: #25D366; color: white; border: none;">
-                        💬 Order via WhatsApp Business
-                    </a>
-                    
-                    <a href="sms:+256707572054?body=Hello%20Crown%20%26%20Curls,%20I%20would%20like%20to%20request%20a%20braid%20session." class="btn btn-secondary">
-                        📱 Direct SMS / Text
-                    </a>
-                </div>
-            </div>
+        <div class="price-row">
+            <span class="item-name">Classic Box Braids</span>
+            <span class="item-cost">80,000 UGX</span>
         </div>
-    </section>
+        <div class="price-row">
+            <span class="item-name">Premium Knotless Set</span>
+            <span class="item-cost">120,000 UGX</span>
+        </div>
+    </div>
 
-    <!-- Footer Area -->
+
+    <!-- SUB VIEW: TREATMENTS -->
+    <div id="treatments-view" class="view-panel">
+        <p class="tagline">Therapy & Maintenance</p>
+        <h1 class="main-title" style="text-align: left; font-size: 2rem;">Scalp & Hair Treatment</h1>
+        <p class="description" style="text-align: left; margin-bottom: 25px;">Meticulous routine maintenance built to safely nourish raw hair roots, improve moisture retention, and elevate continuous bounce.</p>
+
+        <ul class="check-list">
+            <li>Hydrating deep shampoo steaming routines</li>
+            <li>Dreadlocks retouching & design twisting</li>
+            <li>Premium organic hair oil matrices</li>
+        </ul>
+
+        <div class="action-container" style="margin-bottom: 45px;">
+            <a href="https://wa.me/256707572054?text=Hello!%20I'm%20interested%20in%20booking%20a%20Hair%20Treatment%20Session." target="_blank" class="btn btn-whatsapp">
+                Schedule a Treatment
+            </a>
+        </div>
+
+        <h3 class="price-table-title">Treatment Price List</h3>
+        <div class="price-row">
+            <span class="item-name">Standard Wash & Blowdry</span>
+            <span class="item-cost">30,000 UGX</span>
+        </div>
+        <div class="price-row">
+            <span class="item-name">Deep Steaming Treatment</span>
+            <span class="item-cost">60,000 UGX</span>
+        </div>
+        <div class="price-row">
+            <span class="item-name">Dreadlocks Retouch / Styling</span>
+            <span class="item-cost">90,000 UGX</span>
+        </div>
+    </div>
+
+
+    <!-- Static Footer Panel -->
     <footer>
-        <div class="footer-info">
-            <p style="font-weight: 600; color: var(--rose-gold-light); margin-bottom: 8px; font-family: 'Playfair Display', serif; font-size: 1.4rem;">Crown & Curls Salon</p>
-            <p style="margin-bottom: 4px;">📍 Mbarara, Uganda</p>
-            <p>📞 Contact: +256 707 572054</p>
-        </div>
+        <p style="font-weight: 600; color: var(--rose-gold-light); font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 5px;">Crown & Curls Salon</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">📍 Mbarara, Uganda | 📞 +256 707 572054</p>
         <div class="footer-socials">
-            <a href="https://www.instagram.com/its_akaza5" target="_blank">📸 Instagram: @its_akaza5</a>
+            <a href="https://www.instagram.com/its_akaza5" target="_blank">📸 Follow Instagram: @its_akaza5</a>
         </div>
-        <p style="font-size: 0.8rem; color: #555; margin-top: 35px;">&copy; 2026 Crown & Curls Salon & Spa. All Rights Reserved.</p>
     </footer>
 
+    <!-- Panel Visibility Controller -->
+    <script>
+        function navigateTo(viewId) {
+            // Hide all sub-views first
+            document.querySelectorAll('.view-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            // Activate specific panel view
+            const targetPanel = document.getElementById(`${viewId}-view`);
+            if(targetPanel) {
+                targetPanel.classList.add('active');
+            }
+
+            // Manage visible state of header back button arrow
+            const backBtn = document.getElementById('backBtn');
+            if(viewId === 'main') {
+                backBtn.style.display = 'none';
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            } else {
+                backBtn.style.display = 'inline-flex';
+                // Automatically scroll screen right up to start of content sub-view
+                window.scrollTo({top: 200, behavior: 'smooth'});
+            }
+        }
+    </script>
 </body>
 </html>
